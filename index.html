@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Row Counter">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f4a4c8">
+
+  <title>Row Counter – Mailles &amp; Rangs</title>
+
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- iOS apple-touch-icon generated via canvas (PNG required for iOS) -->
+  <script>
+    (function () {
+      try {
+        var c = document.createElement('canvas');
+        c.width = c.height = 180;
+        var ctx = c.getContext('2d');
+        // Rounded background
+        var grd = ctx.createLinearGradient(0, 0, 180, 180);
+        grd.addColorStop(0, '#fde8f3');
+        grd.addColorStop(1, '#f4a4c8');
+        ctx.beginPath();
+        ctx.moveTo(42, 0); ctx.lineTo(138, 0);
+        ctx.arcTo(180, 0, 180, 42, 42);
+        ctx.lineTo(180, 138);
+        ctx.arcTo(180, 180, 138, 180, 42);
+        ctx.lineTo(42, 180);
+        ctx.arcTo(0, 180, 0, 138, 42);
+        ctx.lineTo(0, 42);
+        ctx.arcTo(0, 0, 42, 0, 42);
+        ctx.closePath();
+        ctx.fillStyle = grd;
+        ctx.fill();
+        // Yarn ball
+        ctx.beginPath();
+        ctx.arc(90, 94, 52, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.fill();
+        ctx.strokeStyle = '#f4a4c8'; ctx.lineWidth = 5;
+        // H ellipse
+        ctx.beginPath(); ctx.ellipse(90, 94, 52, 15, 0, 0, Math.PI * 2); ctx.stroke();
+        // V ellipse
+        ctx.beginPath(); ctx.ellipse(90, 94, 15, 52, 0, 0, Math.PI * 2); ctx.stroke();
+        // Needle
+        ctx.strokeStyle = '#b066a0'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(136, 34); ctx.lineTo(58, 154); ctx.stroke();
+        ctx.beginPath(); ctx.arc(136, 34, 10, 0, Math.PI * 2); ctx.fillStyle = '#b066a0'; ctx.fill();
+        ctx.beginPath(); ctx.arc(136, 34, 6, 0, Math.PI * 2); ctx.fillStyle = '#fde8f3'; ctx.fill();
+        // Hook
+        ctx.beginPath(); ctx.moveTo(61, 147); ctx.quadraticCurveTo(48, 162, 62, 171); ctx.quadraticCurveTo(73, 177, 76, 166);
+        ctx.strokeStyle = '#b066a0'; ctx.lineWidth = 8; ctx.stroke();
+        var link = document.createElement('link');
+        link.rel = 'apple-touch-icon';
+        link.href = c.toDataURL('image/png');
+        document.head.appendChild(link);
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ══ SCREEN: Projects list ══════════════════════════════ -->
+  <div id="screen-projects" class="screen active">
+    <header class="app-header">
+      <div class="header-logo">🧶</div>
+      <h1 class="app-title">Row Counter</h1>
+      <button id="btn-add-project" class="btn-icon" aria-label="Nouveau projet">＋</button>
+    </header>
+
+    <div class="projects-list" id="projects-list"></div>
+
+    <div class="empty-state" id="empty-state">
+      <span class="empty-icon">🧶</span>
+      <p class="empty-title">Aucun projet</p>
+      <p class="empty-sub">Créez votre premier projet<br>pour commencer à compter !</p>
+      <button class="btn-primary" onclick="showAddProjectModal()">Nouveau projet</button>
+    </div>
+
+    <div class="sync-bar" id="sync-bar-projects"></div>
+  </div>
+
+  <!-- ══ SCREEN: Counter ════════════════════════════════════ -->
+  <div id="screen-counter" class="screen">
+    <header class="app-header">
+      <button class="btn-icon" aria-label="Retour" onclick="showProjectsScreen()">←</button>
+      <h2 class="project-title" id="current-project-name">Projet</h2>
+      <button id="btn-notif" class="btn-icon btn-notif" aria-label="Notifications" onclick="toggleNotifications()">🔔</button>
+    </header>
+
+    <main class="counters-wrap">
+
+      <!-- Mailles -->
+      <section class="counter-card card-mailles" id="card-mailles">
+        <div class="counter-top">
+          <span class="counter-label">Mailles</span>
+          <button class="btn-reset" onclick="resetCounter('mailles')" aria-label="Remettre les mailles à zéro">↺</button>
+        </div>
+        <button
+          class="counter-tap"
+          id="tap-mailles"
+          onclick="increment('mailles')"
+          aria-label="Incrémenter les mailles – appuyez ici">
+          <span class="counter-val" id="val-mailles">0</span>
+          <span class="counter-hint">Toucher pour +10</span>
+        </button>
+        <div class="counter-btns">
+          <button class="btn-minus" onclick="decrement('mailles')" aria-label="−10 mailles">−10</button>
+          <button class="btn-plus btn-plus-mailles" onclick="increment('mailles')" aria-label="+10 mailles">+10</button>
+        </div>
+      </section>
+
+      <!-- Rangs -->
+      <section class="counter-card card-rangs" id="card-rangs">
+        <div class="counter-top">
+          <span class="counter-label">Rangs</span>
+          <button class="btn-reset" onclick="resetCounter('rangs')" aria-label="Remettre les rangs à zéro">↺</button>
+        </div>
+        <button
+          class="counter-tap"
+          id="tap-rangs"
+          onclick="increment('rangs')"
+          aria-label="Incrémenter les rangs – appuyez ici">
+          <span class="counter-val" id="val-rangs">0</span>
+          <span class="counter-hint">Toucher pour +1</span>
+        </button>
+        <div class="counter-btns">
+          <button class="btn-minus" onclick="decrement('rangs')" aria-label="−1 rang">−</button>
+          <button class="btn-plus btn-plus-rangs" onclick="increment('rangs')" aria-label="+1 rang">+</button>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="sync-bar" id="sync-bar-counter"></div>
+  </div>
+
+</div><!-- /#app -->
+
+
+<!-- ══ MODAL: Add project ════════════════════════════════════ -->
+<div id="modal-project" class="modal" aria-modal="true" role="dialog" aria-label="Nouveau projet">
+  <div class="modal-backdrop" onclick="hideAddProjectModal()"></div>
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h3 class="modal-title">Nouveau projet</h3>
+    <input
+      id="input-project-name"
+      class="input-field"
+      type="text"
+      placeholder="Nom du projet…"
+      maxlength="50"
+      autocomplete="off"
+      spellcheck="false">
+    <div class="modal-row">
+      <button class="btn-secondary" onclick="hideAddProjectModal()">Annuler</button>
+      <button class="btn-primary"   onclick="createProject()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Confirm delete ════════════════════════════════ -->
+<div id="modal-confirm" class="modal" aria-modal="true" role="dialog">
+  <div class="modal-backdrop" onclick="hideConfirmModal()"></div>
+  <div class="modal-sheet modal-sheet--sm">
+    <div class="modal-handle"></div>
+    <p class="modal-confirm-text" id="confirm-text">Supprimer ce projet ?</p>
+    <div class="modal-row">
+      <button class="btn-secondary" onclick="hideConfirmModal()">Annuler</button>
+      <button class="btn-danger"    id="btn-confirm-ok">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Toast ═════════════════════════════════════════════════ -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="./app.js"></script>
+
+</body>
+</html>

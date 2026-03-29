@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde8f3"/>
+      <stop offset="100%" stop-color="#f4a4c8"/>
+    </linearGradient>
+  </defs>
+  <!-- Full background (maskable safe zone: center 80%) -->
+  <rect width="512" height="512" fill="url(#bgm)"/>
+  <!-- Content in safe zone (center 80% = 51.2 to 460.8) -->
+  <circle cx="256" cy="267" r="130" fill="white" opacity="0.92"/>
+  <ellipse cx="256" cy="267" rx="130" ry="38" fill="none" stroke="#f4a4c8" stroke-width="11"/>
+  <ellipse cx="256" cy="267" rx="38" ry="130" fill="none" stroke="#f4a4c8" stroke-width="11"/>
+  <ellipse cx="256" cy="267" rx="130" ry="60" fill="none" stroke="#e879a8" stroke-width="8" opacity="0.55" transform="rotate(42 256 267)"/>
+  <ellipse cx="256" cy="267" rx="130" ry="60" fill="none" stroke="#e879a8" stroke-width="8" opacity="0.55" transform="rotate(-42 256 267)"/>
+  <line x1="358" y1="130" x2="180" y2="404" stroke="#b066a0" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="358" cy="130" r="26" fill="#b066a0"/>
+  <circle cx="358" cy="130" r="15" fill="#fde8f3"/>
+  <path d="M 186 392 Q 158 418 186 436 Q 208 447 218 423" stroke="#b066a0" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
